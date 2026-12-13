@@ -3,7 +3,9 @@
 **Empirical Methods — University of Zurich, Fall Semester 2026**  
 **Problem Set 4: Interactive Research Website**
 
-**Live website:** <https://sabrinalucanto.github.io/EM-PS4-Website/>  
+## Interactive Research Website
+[**Click here to access our interactive website**](https://sabrinalucanto.github.io/EM-PS4-Website/)
+No installation or download is required.
 **Replication code (Problem Set 3):** [EM-PS3-Replication](https://github.com/sabrinalucanto/EM-PS3-Replication), the repository that also contains this website in its `docs/` folder
 
 ## Project overview
