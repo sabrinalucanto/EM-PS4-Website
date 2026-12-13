@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Slave Trade and the Origins of Mistrust in Africa: a replication</title>
+  <meta name="claude:search" content="A one-page academic website presenting a student replication of a study on the slave trade and trust in Africa. Visitors read a summary, explore interactive charts and a results table, switch between trust measures and methods, and test themselves with exam questions. Clean, Apple-like layout set in a LaTeX-style serif typeface. Also: research project site, paper explainer, replication report.">
+  <meta name="description" content="A student replication of Nunn & Wantchekon (2011) for the Empirical Methods course, University of Zurich.">
+
+  <!-- Tells the stylesheet that JavaScript runs, so only one page is shown at a time -->
+  <script>document.documentElement.classList.add("js");</script>
+
+  <!-- Our stylesheet (fonts, colours, layout) -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- KaTeX: renders the equation in LaTeX style -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+  <!-- Chart.js: draws the interactive charts -->
+  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+
+  <!-- Outline of Africa for the maps (geometry only, Natural Earth) -->
+  <script defer src="data/africa_map.js"></script>
+
+  <!-- Our code: loads data/website_data.json and fills every number on the page -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+
+  <!-- ============ NAVIGATION BAR ============ -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#home">Mistrust in Africa</a>
+      <!-- The menu links are built by script.js from the pages below (data-label, data-desc) -->
+      <nav class="nav-links" id="nav-links" aria-label="Pages"></nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-panel">
+        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
+    <div class="nav-progress" aria-hidden="true"><span id="nav-progress-bar"></span></div>
+    <!-- Menu panel for phones -->
+    <div class="nav-panel" id="nav-panel" hidden>
+      <ol class="nav-panel-list" id="nav-panel-list"></ol>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Each element with class="page" is one page of the site, shown one at a time.
+         data-label = name in the menu, data-desc = short description in the phone menu. -->
+
+    <!-- ============ PAGE: HOME (hero + summary box) ============ -->
+    <div class="page" id="home" data-label="Home" data-desc="The paper and its summary">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Empirical Methods · University of Zurich · A replication</p>
+          <h1 data-text="paper.title">The Slave Trade and the Origins of Mistrust in Africa</h1>
+          <p class="hero-authors"><span data-text="paper.authors"></span></p>
+          <p class="hero-journal"><em data-text="paper.journal"></em></p>
+          <p class="hero-hook">
+            Centuries after Africa's slave trades ended, people from the ethnic groups that were
+            hit hardest still trust others less, even their own neighbors and relatives.
+            We re-ran the study in R to see whether that finding holds up.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#main-result">See the main result</a>
+            <!-- The original article (AER, copyrighted): linked through its DOI, not hosted here -->
+            <a class="btn btn-outline" href="https://doi.org/10.1257/aer.101.7.3221" target="_blank" rel="noopener">Read the original paper&nbsp;↗</a>
+            <a class="btn btn-link" href="#data">Start with the data&nbsp;›</a>
+          </div>
+        </div>
+        <!-- Map of the survey countries, coloured by average exposure (country_summary in the JSON) -->
+        <figure class="hero-map">
+          <div class="map-wrap" id="hero-map" data-metric="exposure"></div>
+          <figcaption>
+            <span class="map-caption">The <span data-num="key_numbers.n_countries" data-fmt="int"></span> survey countries, by average exposure of their ethnic groups to the slave trade</span>
+            <span class="map-legend" data-legend-for="hero-map"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 2. SUMMARY BOX ============ -->
+    <section id="summary" class="section section-grey section-summary">
+      <div class="container">
+        <p class="eyebrow">§1 · Paper summary</p>
+        <h2>Can historical events shape trust across generations?</h2>
+        <p class="lead summary-lead">
+          The study by Nunn and Wantchekon (2011), <em>The Slave Trade and the Origins
+          of Mistrust in Africa</em>, investigates whether exposure to the African slave
+          trade between 1400 and 1900 can explain differences in trust across African
+          communities centuries later.
+        </p>
+
+        <!-- Paper summary (text by the group). The two numbers come from the JSON. -->
+        <div class="summary-box">
+          <div class="summary-grid summary-grid-2">
+            <div>
+              <h3>The original study</h3>
+              <p>
+                By combining historical records of slave exports with survey data from
+                <span data-num="key_numbers.n_respondents" data-fmt="int"></span> individuals across
+                <span data-num="key_numbers.n_countries" data-fmt="int"></span> sub-Saharan African
+                countries, the authors find that individuals belonging to ethnic groups historically
+                more exposed to the slave trade report lower levels of trust. This relationship
+                extends beyond strangers, affecting trust in relatives, neighbors, local authorities,
+                and members of both their own and other ethnic groups.
+              </p>
+            </div>
+            <div>
+              <h3>Our research and contribution</h3>
+              <p>
+                Our project reproduces the main findings of the original study, critically
+                evaluates its underlying assumptions, and extends the analysis by considering
+                additional geographical factors that could independently influence trust.
+                We also examine whether the results remain consistent when individual
+                countries are excluded from the analysis.
+              </p>
+            </div>
+            <div class="summary-wide">
+              <h3>Main findings and takeaways</h3>
+              <p>
+                Our replication closely matches the original results, confirming a consistent
+                negative relationship between historical exposure to the slave trade and trust
+                measured in 2005. This relationship persists when additional geographical factors
+                are considered and individual countries are excluded. However, accounting for
+                geography increases uncertainty about the size of the effect, particularly
+                regarding trust in relatives.
+              </p>
+              <p>
+                Overall, our findings suggest that historical injustices can have long-lasting
+                consequences for social relationships. Nevertheless, other historical and
+                geographical factors cannot be entirely ruled out, making it difficult to
+                establish the precise causal impact of the slave trade on trust.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ THE ROAD: from the data to the result ============ -->
+    <!-- {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js;
+         numbers are for trust in neighbors. -->
+    <section id="road" class="section section-road">
+      <div class="container">
+        <p class="eyebrow">How we got there</p>
+        <h2>From the data to the result, in five steps</h2>
+        <p class="road-note">Numbers for trust in neighbors. Click a step to see it on its page.</p>
+        <ol class="road">
+          <li class="road-step">
+            <a class="road-link" href="#data">
+              <span class="road-dot">1</span>
+              <span class="road-text">
+                <span class="road-title">Match the survey to history</span>
+                <span class="road-desc">Each respondent gets the slave exports of their ethnic group.</span>
+              </span>
+              <span class="road-math">\(x_e = \ln(1 + \text{exports}_e/\text{area}_e)\)</span>
+              <span class="road-num">{{n_resp}} people<small>{{n_eth}} groups · {{n_countries}} countries</small></span>
+            </a>
+          </li>
+          <li class="road-step">
+            <a class="road-link" href="#main-result">
+              <span class="road-dot">2</span>
+              <span class="road-text">
+                <span class="road-title">OLS within countries</span>
+                <span class="road-desc">Country fixed effects, individual and district controls, errors clustered by group and district.</span>
+              </span>
+              <span class="road-math">\(\text{trust}_{iedc} = \alpha_c + \beta\, x_e + X_i'\Gamma + X_d'\Omega + \varepsilon_{iedc}\)</span>
+              <span class="road-num">\(\hat\beta = {{$b_ols}}\)<small>SE {{se_ols}}</small></span>
+            </a>
+          </li>
+          <li class="road-step">
+            <a class="road-link" href="#effect-size">
+              <span class="road-dot">3</span>
+              <span class="road-text">
+                <span class="road-title">Instrument with distance from the coast</span>
+                <span class="road-desc">Only the part of exposure explained by distance from the coast is used.</span>
+              </span>
+              <span class="road-math">\(x_e = \pi z_e + \dots, \quad \text{trust} = \beta\, \hat x_e + \dots\)</span>
+              <span class="road-num">\(\hat\beta_{IV} = {{$b_iv}}\)<small>first-stage F {{fs_F}}</small></span>
+            </a>
+          </li>
+          <li class="road-step">
+            <a class="road-link" href="#robustness">
+              <span class="road-dot">4</span>
+              <span class="road-text">
+                <span class="road-title">Leave one country out</span>
+                <span class="road-desc">Step 2 re-run {{n_countries}} times, each time without one country.</span>
+              </span>
+              <span class="road-math">\(\hat\beta_{(-k)}, \quad k = 1, \dots, {{$n_countries}}\)</span>
+              <span class="road-num">\([{{$ols_min}},\ {{$ols_max}}]\)<small>range of OLS estimates</small></span>
+            </a>
+          </li>
+          <li class="road-step">
+            <a class="road-link" href="#geography">
+              <span class="road-dot">5</span>
+              <span class="road-text">
+                <span class="road-title">Our extension: control for geography</span>
+                <span class="road-desc">Step 3 with latitude, longitude, their squares and the paper's extra controls.</span>
+              </span>
+              <span class="road-math">\(\text{trust} = \beta\, \hat x_e + f(\text{lat}, \text{lon}) + \dots\)</span>
+              <span class="road-num">\(\hat\beta_{IV} = {{$b4}}\)<small>F {{F4}} · AR \([{{$lo4_2}}, {{$hi4_2}}]\)</small></span>
+            </a>
+          </li>
+        </ol>
+        <p class="road-end">
+          <strong>Result.</strong> Every step points the same way: less trust where the slave trade hit
+          harder. The sign is robust; the exact size of the effect is less certain.
+        </p>
+      </div>
+    </section>
+    </div>
+
+    <!-- ============ 3. THE DATA ============ -->
+    <section id="data" class="page section" data-label="Data" data-desc="Where the numbers come from">
+      <div class="container">
+        <p class="eyebrow">§2 · The data</p>
+        <h2>Two sources, four centuries apart</h2>
+        <div class="two-col">
+          <div class="prose">
+            <p>
+              <strong>Today's trust.</strong> The <em>Afrobarometer</em> is a large survey of
+              African citizens. In its 2005 round it asked people how much they trust their
+              relatives, their neighbors, their local council, people from their own ethnic
+              group and people from other ethnic groups. Answers go from
+              0 (“not at all”) to 3 (“a lot”).
+            </p>
+            <p>
+              <strong>The historical shock.</strong> Historians have counted how many
+              enslaved people were shipped from each part of Africa between 1400 and 1900.
+              The authors assign these numbers to ethnic groups and divide them by the size
+              of each group's homeland. Each survey respondent is then matched to the
+              history of their own ethnic group.
+            </p>
+            <p class="muted">
+              Exposure is very uneven. Because a few groups lost enormous numbers of people,
+              the study uses a <em>logarithm</em>: a scale that grows more slowly for large values,
+              so that extreme cases do not dominate. Exactly: ln(1&nbsp;+&nbsp;slaves exported per km²).
+            </p>
+          </div>
+          <div class="stat-grid">
+            <div class="stat">
+              <span class="stat-value" data-num="key_numbers.n_respondents" data-fmt="int"></span>
+              <span class="stat-label">survey respondents</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-num="key_numbers.n_countries" data-fmt="int"></span>
+              <span class="stat-label">sub-Saharan countries</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-num="key_numbers.n_ethnic_groups" data-fmt="int"></span>
+              <span class="stat-label">ethnic groups</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value" data-calc="p90-per-km2"></span>
+              <span class="stat-label">slaves per km² taken from a group at the 90th percentile of exposure</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Country map: values from country_summary in the JSON (script 04) -->
+        <div class="card map-card">
+          <div class="map-card-head">
+            <h3>Where the survey took place</h3>
+            <div class="segmented segmented-small" id="map-metric" role="tablist" aria-label="Map shows">
+              <button type="button" data-metric="exposure" class="active">Exposure to the slave trade</button>
+              <button type="button" data-metric="respondents">Survey respondents</button>
+            </div>
+          </div>
+          <div class="map-grid">
+            <div class="map-wrap" id="data-map" data-metric="exposure"></div>
+            <div>
+              <ol class="rank-list" id="rank-list"></ol>
+              <span class="map-legend" data-legend-for="data-map"></span>
+            </div>
+          </div>
+          <p class="chart-note">
+            Exposure is the average of ln(1&nbsp;+&nbsp;slaves exported per km²) over the respondents of each
+            country, raw data without controls. Hover over a country or a bar for details.
+            Grey: African countries that are not in the survey.
+          </p>
+        </div>
+
+        <!-- Test yourself: one exam-style question per chart, harder on each page.
+             {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js. -->
+        <div class="exam">
+          <div class="exam-head">
+            <p class="eyebrow">Test yourself</p>
+            <p class="exam-note">Questions get harder from page to page. All numbers come from our replication.</p>
+          </div>
+          <div class="quiz">
+            <article class="quiz-item" data-level="1">
+              <div class="quiz-head">
+                <span class="quiz-level"><span class="quiz-step">1</span>Question 1 of 5 · Warm-up</span>
+                <span class="quiz-points">2 points</span>
+              </div>
+              <h4 class="quiz-title">Why a logarithm?</h4>
+              <div class="quiz-body">
+<p>The treatment is <span class="math inline">\(x_e = \ln(1 + \text{exports}_e/\text{area}_e)\)</span>.
+Why do the authors use the logarithm of exports per area, and why do they add 1 inside it?</p>
+<details class="solution">
+<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+<div class="solution-body">
+<p>Exposure is extremely skewed: a few groups lost very large numbers of people relative to their land.
+The logarithm compresses this long right tail, so that a handful of extreme groups do not dominate the fit,
+and the coefficient describes the effect of <em>proportional</em> differences in exposure. Adding 1 keeps the
+groups with no exports in the sample (<span class="math inline">\(\ln 0\)</span> is not defined): they get
+<span class="math inline">\(x = 0\)</span>.</p>
+</div>
+</details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. MAIN CHART ============ -->
+    <section id="main-result" class="page section section-grey" data-label="Main result" data-desc="Less trust where the slave trade hit hardest">
+      <div class="container">
+        <p class="eyebrow">§3 · The main result</p>
+        <h2>Less trust where the slave trade hit hardest</h2>
+        <p class="lead">
+          Each dot groups about one twentieth of the respondents with similar exposure to the
+          slave trade. The line shows the overall trend. Pick a type of trust:
+        </p>
+
+        <div class="card">
+          <div class="controls">
+            <div class="segmented" id="bin-outcome" role="tablist" aria-label="Trust measure"></div>
+          </div>
+          <div class="chart-box chart-box-main">
+            <canvas id="chart-binscatter" aria-label="Binned scatter plot of trust against slave exports"></canvas>
+          </div>
+          <p class="chart-sentence" id="bin-sentence"></p>
+          <p class="chart-note">
+            Both axes are <em>net of</em> the other characteristics we control for (age, gender,
+            education, occupation, religion, living conditions, urban residence, the ethnic mix of
+            the district, and the country). In other words, we compare people who are alike in
+            these respects. Zero means “average”, so the values show differences from similar people.
+          </p>
+        </div>
+
+        <!-- Test yourself: one exam-style question per chart, harder on each page.
+             {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js. -->
+        <div class="exam">
+          <div class="exam-head">
+            <p class="eyebrow">Test yourself</p>
+            <p class="exam-note">Unless stated otherwise, the outcome is <strong>trust in neighbors</strong> (0–3, mean {{mean_y}}, SD {{sd_y}}) and the treatment is <span class="math inline">\(x_e = \ln(1 + \text{exports}_e/\text{area}_e)\)</span> (mean {{mean_x}}, SD {{sd_x}}). All regressions include individual and district controls and country fixed effects; standard errors are clustered by ethnic group and district.</p>
+          </div>
+          <div class="quiz">
+            <article class="quiz-item" data-level="2">
+              <div class="quiz-head">
+                <span class="quiz-level"><span class="quiz-step">2</span>Question 2 of 5 · Basic</span>
+                <span class="quiz-points">3 points</span>
+              </div>
+              <h4 class="quiz-title">How large is the effect?</h4>
+              <div class="quiz-body">
+<p>The authors estimate, for individual <span
+class="math inline">\(i\)</span> of ethnic group <span
+class="math inline">\(e\)</span> living in district <span
+class="math inline">\(d\)</span> of country <span
+class="math inline">\(c\)</span>,</p>
+<p><span class="math display">\[\text{trust}_{i,e,d,c} = \alpha_c +
+\beta\, x_e + X_{i}&#39;\Gamma + X_{d}&#39;\Omega +
+\varepsilon_{i,e,d,c}\]</span></p>
+<p>and obtain <span class="math inline">\(\hat\beta = {{$b_ols}}\)</span> (SE <span class="math inline">\({{$se_ols}}\)</span>), with <span
+class="math inline">\(N = {{$n_ols}}\)</span> individuals from {{n_eth}} ethnic groups and {{n_distr}} districts.</p>
+<ol type="a">
+<li><p>Interpret <span class="math inline">\(\hat\beta\)</span>. How
+large is the effect of a one-standard-deviation increase in slave
+exports, in units of the outcome and in standard deviations of
+trust?</p></li>
+<li><p>Compare a group with no exports (<span class="math inline">\(x = 0\)</span>) to a group at the 90th
+percentile (<span class="math inline">\(x = {{$p90_x}}\)</span>). Is the difference in trust statistically
+significant? Is it economically significant?</p></li>
+</ol>
+<details class="solution">
+<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+<div class="solution-body">
+<ol type="a">
+<li><p>A one-unit increase in <span
+class="math inline">\(\ln(1+\text{exports}/\text{area})\)</span> lowers
+trust in neighbors by <span class="math inline">\({{$b_ols_abs2}}\)</span> points
+on the 0–3 scale, holding the controls fixed. One standard deviation of
+the treatment is <span class="math inline">\({{$sd_x}}\)</span>, so the
+effect is <span class="math display">\[\hat\beta \times \text{SD}(x) =
+{{$b_ols}} \times {{$sd_x}} \approx {{$effect}} \text{ points} \approx {{$effect_sd}}\ \text{SD
+of trust}.\]</span> The effect is moderate in size and highly
+significant (<span class="math inline">\(t \approx {{$t_ols}}\)</span>).</p></li>
+<li><p>The predicted difference is <span class="math inline">\({{$b_ols}} \times {{$p90_x}} \approx -{{$gap_nb}}\)</span>
+points, or about {{gap_sd}} standard deviations of trust. It is statistically significant, since
+<span class="math inline">\(t \approx {{$t_ols}}\)</span> is far beyond 1.96. It is also economically
+meaningful: about a third of a standard deviation, on a 0–3 scale, for an event that ended more than a
+century before the survey. Statistical significance alone would not tell us this; the size has to be read
+from the coefficient and the scale of the outcome.</p></li>
+</ol>
+</div>
+</details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 5. RESULTS TABLE ============ -->
+    <section id="effect-size" class="page section" data-label="Effect size" data-desc="OLS and IV estimates in a table">
+      <div class="container">
+        <p class="eyebrow">§4 · The estimates</p>
+        <h2>How big is the effect?</h2>
+        <p class="lead">
+          The <em>coefficient</em> tells us how much trust changes, on the 0–3 scale, when exposure to
+          the slave trade rises by one unit. A negative number means less trust.
+        </p>
+
+        <div class="controls">
+          <div class="segmented" id="table-model" role="tablist" aria-label="Estimation method">
+            <button type="button" data-model="ols" class="active">OLS</button>
+            <button type="button" data-model="iv">IV</button>
+            <button type="button" data-model="iv_table6">IV + extra controls</button>
+          </div>
+        </div>
+        <p class="method-note" id="method-note"></p>
+
+        <div class="table-wrap">
+          <table class="booktabs" id="results-table">
+            <thead>
+              <tr>
+                <th class="left">Trust in …</th>
+                <th>Coefficient</th>
+                <th>95% confidence interval</th>
+                <th class="col-ci-plot" aria-label="Interval chart"></th>
+                <th class="col-p">p-value</th>
+                <th>Sig.</th>
+                <th>N</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="table-note">
+          <strong>Reading the table.</strong> The <em>95% confidence interval</em> is the range of values
+          that are compatible with our data; if it does not include zero, the effect is
+          “statistically significant”. The <em>p-value</em> is the probability of finding an
+          effect this large by pure chance if the true effect were zero.
+          Stars: *** p&nbsp;&lt;&nbsp;0.01, ** p&nbsp;&lt;&nbsp;0.05, * p&nbsp;&lt;&nbsp;0.1.
+          <em>N</em> is the number of respondents used. In the small chart, the vertical line is zero.
+          <span data-text="notes.std_errors"></span>
+        </p>
+
+        <details class="equation">
+          <summary>For the curious: the equation behind the numbers</summary>
+          <div class="equation-body">
+            <div class="math-display" data-tex="\text{trust}_{i,e,d,c} \;=\; \alpha_c \;+\; \beta \,\ln\!\Big(1+\frac{\text{exports}_e}{\text{area}_e}\Big) \;+\; X_i'\Gamma \;+\; X_d'\Omega \;+\; \varepsilon_{i,e,d,c}"></div>
+            <p>
+              <span data-tex-inline="i, e, d, c"></span> stand for the individual, ethnic group, district and country.
+              <span data-tex-inline="\alpha_c"></span> is a country fixed effect, so we only compare people within the same country.
+              <span data-tex-inline="X_i"></span> and <span data-tex-inline="X_d"></span> are individual and district controls.
+              <span data-tex-inline="\beta"></span> is the coefficient shown in the table. In the IV version, the slave-trade
+              term is replaced by the part of it that is predicted by distance from the coast.
+            </p>
+          </div>
+        </details>
+
+        <!-- Test yourself: one exam-style question per chart, harder on each page.
+             {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js. -->
+        <div class="exam">
+          <div class="exam-head">
+            <p class="eyebrow">Test yourself</p>
+            <p class="exam-note">Unless stated otherwise, the outcome is <strong>trust in neighbors</strong> (0–3, mean {{mean_y}}, SD {{sd_y}}) and the treatment is <span class="math inline">\(x_e = \ln(1 + \text{exports}_e/\text{area}_e)\)</span> (mean {{mean_x}}, SD {{sd_x}}). All regressions include individual and district controls and country fixed effects; standard errors are clustered by ethnic group and district.</p>
+          </div>
+          <div class="quiz">
+            <article class="quiz-item" data-level="3">
+              <div class="quiz-head">
+                <span class="quiz-level"><span class="quiz-step">3</span>Question 3 of 5 · Intermediate</span>
+                <span class="quiz-points">4 points</span>
+              </div>
+              <h4 class="quiz-title">Why is the IV estimate larger?</h4>
+              <div class="quiz-body">
+<p>The authors instrument <span class="math inline">\(x_e\)</span> with
+the historical <strong>distance of the ethnic group from the
+coast</strong> (<span class="math inline">\(z_e\)</span>, in km). On the
+same sample (<span class="math inline">\(N = {{$n_iv}}\)</span>) they
+find:</p>
+<div class="table-wrap"><table class="booktabs booktabs-small">
+<thead>
+<tr>
+<th></th>
+<th class="num">OLS</th>
+<th class="num">2SLS (IV)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math inline">\(\hat\beta\)</span> (trust in
+neighbors)</td>
+<td class="num"><span
+class="math inline">\({{$b_olsiv}}\)</span> ({{se_olsiv}})</td>
+<td class="num"><span
+class="math inline">\({{$b_iv}}\)</span> ({{se_iv}})</td> </tr>
+</tbody>
+</table></div>
+<p>The Hausman test of <span class="math inline">\(H_0\)</span>: OLS and
+IV are both consistent gives <span class="math inline">\(p = {{$hausman}}\)</span>.</p>
+<ol type="a">
+<li><p>Slave exports are reconstructed from shipping records and
+historical documents, and are then assigned to ethnic groups. Show how
+classical measurement error in <span class="math inline">\(x_e\)</span>
+affects the OLS estimate. Together with the omitted-variable argument (more prosperous groups were more exposed and trust more), does this help explain why
+<span class="math inline">\(|\hat\beta_{IV}| &gt;
+|\hat\beta_{OLS}|\)</span>? Give one further reason why IV and OLS can
+differ even if both are “correct”.</p></li>
+</ol>
+<details class="solution">
+<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+<div class="solution-body">
+<ol type="a">
+<li><p>With classical measurement error, the observed <span
+class="math inline">\(\tilde x = x + e\)</span> with <span
+class="math inline">\(e\)</span> independent of <span
+class="math inline">\(x\)</span> and <span
+class="math inline">\(u\)</span>, so <span
+class="math display">\[\operatorname{plim}\hat\beta_{OLS} =
+\beta\,\lambda, \qquad \lambda =
+\frac{\operatorname{Var}(x)}{\operatorname{Var}(x)+\sigma_e^2} \in
+(0,1).\]</span> This is <strong>attenuation bias</strong>: OLS is again
+biased towards zero. If the error in <span
+class="math inline">\(z\)</span> is unrelated to the measurement error
+in <span class="math inline">\(x\)</span>, IV removes it. Both channels
+(omitted prosperity and measurement error) predict <span class="math inline">\(|\hat\beta_{IV}| &gt;
+|\hat\beta_{OLS}|\)</span>, which is what we observe. A further reason
+is heterogeneous effects: IV estimates a <strong>LATE</strong>, the
+effect for the groups whose exposure was shifted by distance to the
+coast (the “compliers”), which can differ from the average effect that
+OLS picks up.</p></li>
+</ol>
+</div>
+</details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 6. LEAVE ONE COUNTRY OUT ============ -->
+    <section id="robustness" class="page section section-grey" data-label="Robustness" data-desc="Does one country drive the result?">
+      <div class="container">
+        <p class="eyebrow">§5 · Robustness</p>
+        <h2>Does one country drive the result?</h2>
+        <p class="lead">
+          We re-ran the analysis leaving out one of the <span data-calc="n-countries"></span> countries at a time.
+          If a single country were behind the finding, its estimate would jump towards zero.
+        </p>
+
+        <div class="card">
+          <div class="controls controls-wrap">
+            <label class="select-label">Trust in
+              <select id="loo-outcome"></select>
+            </label>
+            <div class="segmented segmented-small" id="loo-method" role="tablist" aria-label="Method">
+              <button type="button" data-method="OLS" class="active">OLS</button>
+              <button type="button" data-method="IV">IV</button>
+            </div>
+            <label class="select-label">Leave out
+              <select id="loo-country"></select>
+            </label>
+          </div>
+          <div class="loo-grid">
+            <!-- Click a country on the map to drop it from the sample -->
+            <figure class="loo-map">
+              <div class="map-wrap" id="loo-map" data-metric="select"></div>
+              <figcaption>Click a country to leave it out</figcaption>
+            </figure>
+            <div class="chart-box chart-box-loo">
+              <canvas id="chart-loo" aria-label="Estimates when each country is dropped"></canvas>
+            </div>
+          </div>
+          <p class="chart-sentence" id="loo-sentence"></p>
+          <p class="chart-note">
+            Each dot is the estimate without the named country; the horizontal line is its 95% confidence
+            interval. The dashed line is the estimate with all countries. Click a country on the map, or a dot,
+            to see the estimate without it.
+            Note: in Zimbabwe the survey only asked about trust in the local council, so dropping Zimbabwe
+            only exists for that measure.
+          </p>
+        </div>
+
+        <!-- Test yourself: one exam-style question per chart, harder on each page.
+             {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js. -->
+        <div class="exam">
+          <div class="exam-head">
+            <p class="eyebrow">Test yourself</p>
+            <p class="exam-note">Use the controls above to check your answer on the chart.</p>
+          </div>
+          <div class="quiz">
+            <article class="quiz-item" data-level="4">
+              <div class="quiz-head">
+                <span class="quiz-level"><span class="quiz-step">4</span>Question 4 of 5 · Advanced</span>
+                <span class="quiz-points">5 points</span>
+              </div>
+              <h4 class="quiz-title">Fragile or robust?</h4>
+              <div class="quiz-body">
+<p>Switch to <em>Trust in relatives</em> (OLS). With all countries the estimate is
+<span class="math inline">\({{$b_rel}}\)</span> (SE {{se_rel}}). Without Benin it is
+<span class="math inline">\({{$loo_ben_rel}}\)</span> (SE {{loo_ben_rel_se}}), with
+<span class="math inline">\(p = {{$loo_ben_rel_p}}\)</span>.</p>
+<p><strong>True, False or Uncertain:</strong> <em>“Without Benin the effect on trust in relatives is no longer
+significant at 5%. Therefore the result for relatives is driven by Benin and should be dismissed.”</em></p>
+<details class="solution">
+<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+<div class="solution-body">
+<p><strong>Uncertain.</strong> The standard error hardly changes ({{se_rel}} versus {{loo_ben_rel_se}}),
+so the loss of significance does not come from a loss of precision: it comes from the point estimate, which
+falls by about half. The <em>size</em> of the effect on trust in relatives therefore depends substantially
+on Benin. But the estimate stays negative, its 95% interval <span class="math inline">\([{{$loo_ben_rel_lo}},\ {{$loo_ben_rel_hi}}]\)</span>
+only just includes zero, and a p-value of {{loo_ben_rel_p}} instead of 0.05 is not a meaningful
+difference. The right conclusion is not to dismiss the result, but to be more careful about its magnitude
+than about its sign.</p>
+</div>
+</details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. EXTENSION: GEOGRAPHY ============ -->
+    <section id="geography" class="page section" data-label="Geography" data-desc="Our extension: geographic controls">
+      <div class="container">
+        <p class="eyebrow">§6 · Our extension</p>
+        <h2>What if geography matters?</h2>
+        <p class="lead">
+          Distance from the coast could affect trust through other channels too, such as climate,
+          disease or access to markets. So we added more and more geographic controls to the IV model,
+          from (1) the paper's version to (4) the most demanding one.
+        </p>
+
+        <div class="card">
+          <div class="controls">
+            <div class="segmented" id="ext-outcome" role="tablist" aria-label="Trust measure"></div>
+          </div>
+          <div class="ext-grid">
+            <div>
+              <h3 class="chart-title">The estimate and its robust interval</h3>
+              <div class="chart-box chart-box-ext">
+                <canvas id="chart-ext" aria-label="IV estimates with Anderson-Rubin intervals"></canvas>
+              </div>
+            </div>
+            <div>
+              <h3 class="chart-title">How strong is the instrument?</h3>
+              <div class="chart-box chart-box-ext">
+                <canvas id="chart-f" aria-label="First-stage F statistic by specification"></canvas>
+              </div>
+            </div>
+          </div>
+          <p class="chart-sentence" id="ext-sentence"></p>
+          <p class="chart-note">
+            <strong>Instrument strength.</strong> The first-stage F measures how well distance from the coast
+            predicts slave exports; below 10 (dashed line) the instrument is usually called “weak” and
+            ordinary confidence intervals become unreliable. That is why the intervals on the left are
+            <em>Anderson–Rubin</em> intervals, which stay valid even with a weak instrument.
+            A hollow dot means the interval includes zero.
+          </p>
+          <ol class="spec-list" id="spec-list"></ol>
+        </div>
+
+        <!-- Test yourself: one exam-style question per chart, harder on each page.
+             {{...}} placeholders are filled from the JSON by fillQuizNumbers() in script.js. -->
+        <div class="exam">
+          <div class="exam-head">
+            <p class="eyebrow">Test yourself</p>
+            <p class="exam-note">The instrument is the historical distance of each ethnic group from the coast.</p>
+          </div>
+          <div class="quiz">
+            <article class="quiz-item" data-level="5">
+              <div class="quiz-head">
+                <span class="quiz-level"><span class="quiz-step">5</span>Question 5 of 5 · Exam level</span>
+                <span class="quiz-points">6 points</span>
+              </div>
+              <h4 class="quiz-title">Reading our extension</h4>
+              <div class="quiz-body">
+<p>In our extension we add increasingly flexible geographic controls
+to the IV specification:</p>
+<div class="table-wrap"><table class="booktabs booktabs-small">
+<thead>
+<tr>
+<th>Specification</th>
+<th class="num">First-stage <span
+class="math inline">\(F\)</span></th>
+<th class="num">Partial <span
+class="math inline">\(R^2\)</span></th>
+<th class="num"><span
+class="math inline">\(\hat\beta_{IV}\)</span> (SE)</th>
+<th>95% Anderson–Rubin set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1) Baseline (paper)</td>
+<td class="num">{{F1}}</td> <td class="num">{{R2_1}}%</td>
+<td class="num"><span
+class="math inline">\({{$b1}}\)</span> ({{se1}})</td> <td><span class="math inline">\([{{$lo1}},\ {{$hi1}}]\)</span></td>
+</tr>
+<tr>
+<td>(2) + latitude, longitude</td>
+<td class="num">{{F2}}</td> <td class="num">{{R2_2}}%</td>
+<td class="num"><span
+class="math inline">\({{$b2}}\)</span> ({{se2}})</td> <td><span class="math inline">\([{{$lo2}},\ {{$hi2}}]\)</span></td>
+</tr>
+<tr>
+<td>(3) + quadratic in lat./long.</td>
+<td class="num">{{F3}}</td> <td class="num">{{R2_3}}%</td>
+<td class="num"><span
+class="math inline">\({{$b3}}\)</span> ({{se3}})</td> <td><span class="math inline">\([{{$lo3}},\ {{$hi3}}]\)</span></td>
+</tr>
+<tr>
+<td>(4) (3) + Table 6 controls</td>
+<td class="num">{{F4}}</td> <td class="num">{{R2_4}}%</td>
+<td class="num"><span
+class="math inline">\({{$b4}}\)</span> ({{se4}})</td> <td><span class="math inline">\([{{$lo4}},\ {{$hi4}}]\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p class="table-foot">First-stage <span class="math inline">\(F\)</span> and partial <span class="math inline">\(R^2\)</span> refer to the sample for trust in relatives (<span class="math inline">\(N = {{$n_rel}}\)</span>), as in Table 3 of our report; the coefficients and Anderson–Rubin sets are for trust in neighbors. The instrument is the same, but the samples differ slightly, so in the neighbors sample the baseline <span class="math inline">\(F\)</span> is {{fs_F}}.</p>
+<p>Interpret the pattern. Why does the first-stage <span
+class="math inline">\(F\)</span> fall? Is the usual <span
+class="math inline">\(t\)</span>-test reliable in row (4)? What do the
+Anderson–Rubin sets tell us, and what is the overall verdict on the
+paper’s IV result?</p>
+<details class="solution">
+<summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
+<div class="solution-body">
+<p>Distance from the coast is strongly correlated with location.
+Once latitude and longitude (and especially their squares and
+interaction) are controlled for, much of the variation in <span
+class="math inline">\(z\)</span> is absorbed, so the instrument explains
+less of <span class="math inline">\(x\)</span>: the partial <span
+class="math inline">\(R^2\)</span> drops from {{R2_1}}% to {{R2_4}}% and <span
+class="math inline">\(F\)</span> from {{F1}} to {{F4}}. In row (4) the
+instrument is <strong>weak</strong> (<span class="math inline">\(F &lt;
+10\)</span>, and far below the <span class="math inline">\(F &gt;
+104.7\)</span> that Lee et al. (2022) require for a valid 5% <span
+class="math inline">\(t\)</span>-test with critical value 1.96). The
+2SLS estimate is then biased towards OLS and its <span
+class="math inline">\(t\)</span>-statistic is unreliable. The point
+estimate also becomes unstable (from <span class="math inline">\({{$b1}}\)</span> to <span class="math inline">\({{$b4}}\)</span>), which is exactly what <span
+class="math inline">\(\psi/\pi\)</span> predicts if a small exclusion
+violation is divided by a shrinking <span
+class="math inline">\(\pi\)</span>.</p>
+<p>The Anderson–Rubin confidence sets remain valid however weak the
+instrument is. For trust in neighbors they <strong>exclude zero in
+every specification</strong>, so the negative sign is robust; but they
+become very wide (up to <span class="math inline">\([{{$lo4_2}}, {{$hi4_2}}]\)</span>), so the <em>size</em> of the effect is poorly
+identified once geography is controlled flexibly. (For trust in
+relatives the AR set in rows (3)–(4) includes zero.) Verdict: the IV
+evidence supports the direction of the OLS result, but its credibility
+rests on the exclusion restriction, which is untestable, and its
+precision depends on geographic variation that the instrument shares
+with other coastal characteristics. The IV should be read as supporting
+evidence for the OLS results, not as a precise causal estimate.</p>
+</div>
+</details>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Previous / next page buttons (filled by script.js) -->
+    <nav class="pager" id="pager" aria-label="Previous and next page"></nav>
+  </main>
+
+  <!-- ============ 9. FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>The paper</h4>
+          <p>
+            <span data-text="paper.authors"></span>,
+            “<span data-text="paper.title"></span>”,
+            <em data-text="paper.journal"></em>.
+            <a id="paper-doi" href="#">DOI</a>
+          </p>
+        </div>
+        <div>
+          <h4>The data</h4>
+          <p>
+            Replication data by the authors: openICPSR project 112479.
+            <a href="https://doi.org/10.3886/E112479V1">doi.org/10.3886/E112479V1</a>.
+            Map outlines: <a href="https://www.naturalearthdata.com/">Natural Earth</a> (public domain).
+          </p>
+        </div>
+        <div>
+          <h4>Our code</h4>
+          <p>
+            Website and R code on GitHub:
+            <a id="repo-link" href="#">repository</a>
+          </p>
+        </div>
+      </div>
+      <p class="footer-note">
+        A student project for the course Empirical Methods,
+        University of Zurich. Not affiliated with the authors of the paper. All numbers are read from
+        <code>data/website_data.json</code>, produced by our R replication.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Message shown only if the data file cannot be loaded -->
+  <div class="load-error" id="load-error" hidden>
+    Could not load the data (<code>data/website_data.json</code> or <code>data/website_data.js</code>).
+    Check that the <code>data</code> folder is next to <code>index.html</code>.
+  </div>
+</body>
+</html>
