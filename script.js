@@ -6,7 +6,7 @@
 
 /* ---------- Settings you can change ---------- */
 const CONFIG = {
-  repoUrl: "https://github.com/sabrinalucanto/EM-PS3-Replication", // our GitHub repository
+  repoUrl: "https://github.com/sabrinalucanto/EM-PS4-Website", // our GitHub repository
   dataUrl: "data/website_data.json",
   dataScriptUrl: "data/website_data.js",  // same data, used when the page is opened as a file
 };
