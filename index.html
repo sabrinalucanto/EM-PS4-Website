@@ -190,9 +190,9 @@
               <span class="road-dot">4</span>
               <span class="road-text">
                 <span class="road-title">Leave one country out</span>
-                <span class="road-desc">Step 2 re-run {{n_countries}} times, each time without one country.</span>
+                <span class="road-desc">Step 2 re-run {{n_loo_nb}} times, each time without one country (Zimbabwe has no data on trust in neighbors).</span>
               </span>
-              <span class="road-math">\(\hat\beta_{(-k)}, \quad k = 1, \dots, {{$n_countries}}\)</span>
+              <span class="road-math">\(\hat\beta_{(-k)}, \quad k = 1, \dots, {{$n_loo_nb}}\)</span>
               <span class="road-num">\([{{$ols_min}},\ {{$ols_max}}]\)<small>range of OLS estimates</small></span>
             </a>
           </li>
@@ -307,10 +307,12 @@ Why do the authors use the logarithm of exports per area, and why do they add 1 
 <summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
 <div class="solution-body">
 <p>Exposure is extremely skewed: a few groups lost very large numbers of people relative to their land.
-The logarithm compresses this long right tail, so that a handful of extreme groups do not dominate the fit,
-and the coefficient describes the effect of <em>proportional</em> differences in exposure. Adding 1 keeps the
-groups with no exports in the sample (<span class="math inline">\(\ln 0\)</span> is not defined): they get
-<span class="math inline">\(x = 0\)</span>.</p>
+The logarithm compresses this long right tail, so that a handful of extreme groups do not dominate the fit.
+Adding 1 keeps the groups with no exports in the sample (<span class="math inline">\(\ln 0\)</span> is not
+defined): they get <span class="math inline">\(x = 0\)</span>. Note that the log is taken of
+<span class="math inline">\(1 + \text{exports}/\text{area}\)</span>: a one-unit change in
+<span class="math inline">\(x\)</span> is a proportional change in this quantity, not in exports per km²
+itself; the two are close only where exports per km² are large.</p>
 </div>
 </details>
               </div>
@@ -359,7 +361,7 @@ groups with no exports in the sample (<span class="math inline">\(\ln 0\)</span>
                 <span class="quiz-level"><span class="quiz-step">2</span>Question 2 of 5 · Basic</span>
                 <span class="quiz-points">3 points</span>
               </div>
-              <h4 class="quiz-title">How large is the effect?</h4>
+              <h4 class="quiz-title">How large is the association?</h4>
               <div class="quiz-body">
 <p>The authors estimate, for individual <span
 class="math inline">\(i\)</span> of ethnic group <span
@@ -373,8 +375,8 @@ class="math inline">\(c\)</span>,</p>
 class="math inline">\(N = {{$n_ols}}\)</span> individuals from {{n_eth}} ethnic groups and {{n_distr}} districts.</p>
 <ol type="a">
 <li><p>Interpret <span class="math inline">\(\hat\beta\)</span>. How
-large is the effect of a one-standard-deviation increase in slave
-exports, in units of the outcome and in standard deviations of
+large is the difference in trust associated with a one-standard-deviation
+increase in slave exports, in units of the outcome and in standard deviations of
 trust?</p></li>
 <li><p>Compare a group with no exports (<span class="math inline">\(x = 0\)</span>) to a group at the 90th
 percentile (<span class="math inline">\(x = {{$p90_x}}\)</span>). Is the difference in trust statistically
@@ -384,14 +386,13 @@ significant? Is it economically significant?</p></li>
 <summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
 <div class="solution-body">
 <ol type="a">
-<li><p>A one-unit increase in <span
-class="math inline">\(\ln(1+\text{exports}/\text{area})\)</span> lowers
-trust in neighbors by <span class="math inline">\({{$b_ols_abs2}}\)</span> points
-on the 0–3 scale, holding the controls fixed. One standard deviation of
+<li><p>A one-unit increase in historical slave-trade exposure, <span
+class="math inline">\(\ln(1+\text{exports}/\text{area})\)</span>, is associated with a <span class="math inline">\({{$b_ols_abs2}}\)</span>-point
+decrease in trust in neighbors (0–3 scale), holding the other explanatory variables constant. One standard deviation of
 the treatment is <span class="math inline">\({{$sd_x}}\)</span>, so the
-effect is <span class="math display">\[\hat\beta \times \text{SD}(x) =
+associated difference is <span class="math display">\[\hat\beta \times \text{SD}(x) =
 {{$b_ols}} \times {{$sd_x}} \approx {{$effect}} \text{ points} \approx {{$effect_sd}}\ \text{SD
-of trust}.\]</span> The effect is moderate in size and highly
+of trust}.\]</span> The association is moderate in size and highly
 significant (<span class="math inline">\(t \approx {{$t_ols}}\)</span>).</p></li>
 <li><p>The predicted difference is <span class="math inline">\({{$b_ols}} \times {{$p90_x}} \approx -{{$gap_nb}}\)</span>
 points, or about {{gap_sd}} standard deviations of trust. It is statistically significant, since
@@ -413,10 +414,11 @@ from the coefficient and the scale of the outcome.</p></li>
     <section id="effect-size" class="page section" data-label="Effect size" data-desc="OLS and IV estimates in a table">
       <div class="container">
         <p class="eyebrow">§4 · The estimates</p>
-        <h2>How big is the effect?</h2>
+        <h2>How large are the estimates?</h2>
         <p class="lead">
-          The <em>coefficient</em> tells us how much trust changes, on the 0–3 scale, when exposure to
-          the slave trade rises by one unit. A negative number means less trust.
+          The <em>coefficient</em> tells us how much trust differs, on the 0–3 scale, when exposure to
+          the slave trade is one unit higher. A negative number means less trust. OLS measures an
+          association; IV reads it as a causal effect only under its assumptions.
         </p>
 
         <div class="controls">
@@ -446,9 +448,9 @@ from the coefficient and the scale of the outcome.</p></li>
         </div>
         <p class="table-note">
           <strong>Reading the table.</strong> The <em>95% confidence interval</em> is the range of values
-          that are compatible with our data; if it does not include zero, the effect is
-          “statistically significant”. The <em>p-value</em> is the probability of finding an
-          effect this large by pure chance if the true effect were zero.
+          that are compatible with our data; if it does not include zero, the estimate is
+          “statistically significant” at 5%. The <em>p-value</em> is the probability of observing a test
+          statistic at least as extreme as the one obtained, assuming that the true effect is zero.
           Stars: *** p&nbsp;&lt;&nbsp;0.01, ** p&nbsp;&lt;&nbsp;0.05, * p&nbsp;&lt;&nbsp;0.1.
           <em>N</em> is the number of respondents used. In the small chart, the vertical line is zero.
           <span data-text="notes.std_errors"></span>
@@ -535,10 +537,13 @@ class="math inline">\(z\)</span> is unrelated to the measurement error
 in <span class="math inline">\(x\)</span>, IV removes it. Both channels
 (omitted prosperity and measurement error) predict <span class="math inline">\(|\hat\beta_{IV}| &gt;
 |\hat\beta_{OLS}|\)</span>, which is what we observe. A further reason
-is heterogeneous effects: IV estimates a <strong>LATE</strong>, the
-effect for the groups whose exposure was shifted by distance to the
-coast (the “compliers”), which can differ from the average effect that
-OLS picks up.</p></li>
+is heterogeneous effects: with heterogeneous treatment effects, IV may identify a
+<strong>weighted average of causal effects</strong> associated with the variation in
+slave-trade exposure induced by the instrument. This can differ from the relationship
+estimated by OLS.</p>
+<p>Finally, the Hausman test yields <span class="math inline">\(p = {{$hausman}}\)</span>. Therefore, we
+cannot reject the null hypothesis that OLS is consistent under the maintained assumptions. However,
+this does not prove that OLS is unbiased or that the instrument is valid.</p></li>
 </ol>
 </div>
 </details>
@@ -555,7 +560,7 @@ OLS picks up.</p></li>
         <p class="eyebrow">§5 · Robustness</p>
         <h2>Does one country drive the result?</h2>
         <p class="lead">
-          We re-ran the analysis leaving out one of the <span data-calc="n-countries"></span> countries at a time.
+          We re-ran the analysis leaving out one country at a time.
           If a single country were behind the finding, its estimate would jump towards zero.
         </p>
 
@@ -611,14 +616,14 @@ OLS picks up.</p></li>
 <span class="math inline">\({{$b_rel}}\)</span> (SE {{se_rel}}). Without Benin it is
 <span class="math inline">\({{$loo_ben_rel}}\)</span> (SE {{loo_ben_rel_se}}), with
 <span class="math inline">\(p = {{$loo_ben_rel_p}}\)</span>.</p>
-<p><strong>True, False or Uncertain:</strong> <em>“Without Benin the effect on trust in relatives is no longer
+<p><strong>True, False or Uncertain:</strong> <em>“Without Benin the estimate for trust in relatives is no longer
 significant at 5%. Therefore the result for relatives is driven by Benin and should be dismissed.”</em></p>
 <details class="solution">
 <summary><span class="when-closed">Show solution</span><span class="when-open">Hide solution</span></summary>
 <div class="solution-body">
 <p><strong>Uncertain.</strong> The standard error hardly changes ({{se_rel}} versus {{loo_ben_rel_se}}),
 so the loss of significance does not come from a loss of precision: it comes from the point estimate, which
-falls by about half. The <em>size</em> of the effect on trust in relatives therefore depends substantially
+falls by about half. The <em>size</em> of the estimated relationship for trust in relatives therefore depends substantially
 on Benin. But the estimate stays negative, its 95% interval <span class="math inline">\([{{$loo_ben_rel_lo}},\ {{$loo_ben_rel_hi}}]\)</span>
 only just includes zero, and a p-value of {{loo_ben_rel_p}} instead of 0.05 is not a meaningful
 difference. The right conclusion is not to dismiss the result, but to be more careful about its magnitude
@@ -664,10 +669,13 @@ than about its sign.</p>
           <p class="chart-sentence" id="ext-sentence"></p>
           <p class="chart-note">
             <strong>Instrument strength.</strong> The first-stage F measures how well distance from the coast
-            predicts slave exports; below 10 (dashed line) the instrument is usually called “weak” and
-            ordinary confidence intervals become unreliable. That is why the intervals on the left are
-            <em>Anderson–Rubin</em> intervals, which stay valid even with a weak instrument.
-            A hollow dot means the interval includes zero.
+            predicts slave exports; below 10 (dashed line), a common rule of thumb, the instrument is
+            called “weak” and ordinary confidence intervals become unreliable. That is why the intervals on
+            the left are <em>Anderson–Rubin</em> intervals, which stay valid even with a weak instrument, provided
+            that the instrument satisfies the exogeneity and exclusion assumptions; they do not correct for an
+            invalid instrument. A hollow dot means the interval includes zero.
+            First-stage F-statistics and partial R² are reported for the relatives sample, following Table 3
+            of our replication report, so they do not change when you select another measure of trust.
           </p>
           <ol class="spec-list" id="spec-list"></ol>
         </div>
@@ -745,18 +753,19 @@ class="math inline">\(z\)</span> is absorbed, so the instrument explains
 less of <span class="math inline">\(x\)</span>: the partial <span
 class="math inline">\(R^2\)</span> drops from {{R2_1}}% to {{R2_4}}% and <span
 class="math inline">\(F\)</span> from {{F1}} to {{F4}}. In row (4) the
-instrument is <strong>weak</strong> (<span class="math inline">\(F &lt;
-10\)</span>, and far below the <span class="math inline">\(F &gt;
+instrument is <strong>weak</strong> by the usual rule of thumb (<span class="math inline">\(F &lt;
+10\)</span>), and far below the <span class="math inline">\(F &gt;
 104.7\)</span> that Lee et al. (2022) require for a valid 5% <span
-class="math inline">\(t\)</span>-test with critical value 1.96). The
-2SLS estimate is then biased towards OLS and its <span
-class="math inline">\(t\)</span>-statistic is unreliable. The point
+class="math inline">\(t\)</span>-test with critical value 1.96. Weak instruments can lead to
+substantial finite-sample bias and make conventional 2SLS inference, such as the usual <span
+class="math inline">\(t\)</span>-test, unreliable. The point
 estimate also becomes unstable (from <span class="math inline">\({{$b1}}\)</span> to <span class="math inline">\({{$b4}}\)</span>), which is exactly what <span
 class="math inline">\(\psi/\pi\)</span> predicts if a small exclusion
 violation is divided by a shrinking <span
 class="math inline">\(\pi\)</span>.</p>
-<p>The Anderson–Rubin confidence sets remain valid however weak the
-instrument is. For trust in neighbors they <strong>exclude zero in
+<p>Anderson–Rubin confidence sets remain valid under weak identification, provided that the
+instrument satisfies the necessary exogeneity and exclusion assumptions. They do not correct for an
+invalid instrument. For trust in neighbors they <strong>exclude zero in
 every specification</strong>, so the negative sign is robust; but they
 become very wide (up to <span class="math inline">\([{{$lo4_2}}, {{$hi4_2}}]\)</span>), so the <em>size</em> of the effect is poorly
 identified once geography is controlled flexibly. (For trust in
