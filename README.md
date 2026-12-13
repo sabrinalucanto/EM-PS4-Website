@@ -81,7 +81,7 @@ The site loads the JSON file when served over HTTP and uses the JavaScript data 
 
 ## Deployment
 
-The website is published with GitHub Pages from the `docs/` folder. In the repository settings, select **Pages → Deploy from / (root) → main → /docs** and save. After a minute or two the site is live at <https://github.com/sabrinalucanto/EM-PS4-Website.git>. Any change pushed to `docs/` on `main` is published automatically.
+The website is published with GitHub Pages from the `EM-PS4-Website/` folder. In the repository settings, select **Pages → Deploy from / (root) → main → /docs** and save. After a minute or two the site is live at <https://github.com/sabrinalucanto/EM-PS4-Website.git>. Any change pushed to `EM-PS4-Website/` on `main` is published automatically.
 
 ## Technologies and acknowledgements
 
